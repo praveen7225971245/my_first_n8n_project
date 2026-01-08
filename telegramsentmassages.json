@@ -1,0 +1,184 @@
+{
+  "name": "telegramsentmassages",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "338fd115-8c21-464d-9b9c-8810de2ab54c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=eb12b443fa7947359486fea28dce28e2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4cea6ed7-0c2b-4e61-a816-f5a47c0c740c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "13af7d6c-dbd1-4291-8664-94d558c765e1",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2abc9d5d-70e9-4b7a-aafe-9d83d56b191a",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "23e13e5b-de61-45e5-b1d9-538899fd64b1",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "6cbcadb6-c99a-4b65-a138-62fdad03ab84",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c95d96e4-15a5-4917-84ea-ea7470d1179a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "8cc4da16-8e06-4933-9205-34e33deda3a9",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "chatId": "6676975501",
+        "text": "={{ $json.title }}{{ $json.description }}{{ $json.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "adc341ca-eb1d-48a8-b7fb-bb45aad2e1e3",
+      "name": "Send a text message",
+      "webhookId": "a080fe9d-55d0-4b88-99b4-a8660cbf8070",
+      "credentials": {
+        "telegramApi": {
+          "id": "yznuX9DP9ECys7V7",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "5fbb00fb-eca3-45ae-9ac7-617be3f39e7d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85aba5fd987d3d6674be1113b1fb6a8d6974d11dc14564b0845a9b99a80961fb"
+  },
+  "id": "_o5QAfIONkQS31UPD10V8",
+  "tags": []
+}
